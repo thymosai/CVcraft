@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVcraft — AI 포트폴리오 웹사이트 생성기</title>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./styles/base.css">
+<link rel="stylesheet" href="./styles/landing.css">
+<link rel="stylesheet" href="./styles/editor.css">
+<link rel="stylesheet" href="./styles/detail.css">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Order matters: each script may reference symbols defined in earlier ones -->
+<script type="text/babel" src="./scripts/00-config.jsx"></script>
+<script type="text/babel" src="./scripts/01-primitives.jsx"></script>
+<script type="text/babel" src="./scripts/02-history.jsx"></script>
+<script type="text/babel" src="./scripts/03-block-toolbars.jsx"></script>
+<script type="text/babel" src="./scripts/04-image-block.jsx"></script>
+<script type="text/babel" src="./scripts/05-block-renderer.jsx"></script>
+<script type="text/babel" src="./scripts/06-project-detail.jsx"></script>
+<script type="text/babel" src="./scripts/07-template-thumbnail.jsx"></script>
+<script type="text/babel" src="./scripts/08-site-templates.jsx"></script>
+<script type="text/babel" src="./scripts/09-screens.jsx"></script>
+<script type="text/babel" src="./scripts/10-editor.jsx"></script>
+<script type="text/babel" src="./scripts/99-app.jsx"></script>
+</body>
+</html>

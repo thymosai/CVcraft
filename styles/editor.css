@@ -1,0 +1,207 @@
+/* ─── Editor shell ──────────────────────────────────── */
+.editor-page {
+  height: 100vh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.editor-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; height: 52px;
+  background: var(--navy); color: #fff; flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  gap: 12px; position: relative; z-index: 50;
+}
+.editor-topbar-left {
+  display: flex; align-items: center; gap: 12px;
+  min-width: 0; flex-shrink: 1; overflow: hidden;
+}
+.editor-logo { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; flex-shrink: 0; }
+.editor-logo span { color: var(--accent); }
+.editor-divider { width: 1px; height: 18px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+.editor-site-name {
+  font-size: 12px; color: rgba(255,255,255,0.5);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.editor-topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.btn-publish {
+  background: var(--accent); color: #fff; border: none;
+  padding: 8px 20px; border-radius: 99px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  font-family: 'Pretendard', sans-serif;
+  transition: background 0.2s;
+}
+.btn-publish:hover { background: var(--accent-hover); }
+
+.editor-body { flex: 1; display: flex; overflow: hidden; }
+
+.editor-sidebar {
+  width: 320px; flex-shrink: 0;
+  background: var(--surface); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.editor-sidebar-tabs { display: flex; border-bottom: 1px solid var(--border); }
+.editor-tab {
+  flex: 1; padding: 14px; text-align: center;
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  cursor: pointer; border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.editor-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.editor-sidebar-content { flex: 1; overflow-y: auto; padding: 20px; }
+.editor-section { margin-bottom: 28px; }
+.editor-section-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 12px;
+}
+.editor-field { margin-bottom: 14px; }
+.editor-field label { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 6px; display: block; }
+.editor-field input,
+.editor-field textarea,
+.editor-field select {
+  width: 100%; padding: 9px 12px;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  font-family: 'Pretendard', sans-serif; font-size: 13px;
+  background: var(--bg); color: var(--text);
+  resize: none; transition: border-color 0.2s; outline: none;
+}
+.editor-field input:focus, .editor-field textarea:focus { border-color: var(--accent); }
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-tag {
+  background: var(--accent-light); color: var(--accent);
+  border: 1px solid rgba(224,92,56,0.2);
+  padding: 4px 12px; border-radius: 99px;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.color-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.color-swatch {
+  width: 32px; height: 32px; border-radius: 8px;
+  cursor: pointer; border: 2px solid transparent;
+  transition: all 0.2s;
+}
+.color-swatch.active { border-color: var(--text); transform: scale(1.1); }
+
+.editor-preview {
+  flex: 1;
+  background: #E8E8E6;
+  padding: 20px 32px;
+  overflow-y: auto; min-height: 0;
+}
+.editor-preview-inner { width: 100%; max-width: 1200px; margin: 0 auto; }
+.preview-chrome {
+  width: 100%; border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+.preview-chrome-bar { background: #1A1A1A; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+.preview-chrome-dot { width: 11px; height: 11px; border-radius: 50%; }
+.preview-chrome-url {
+  flex: 1; background: #2A2A2A; border-radius: 6px;
+  padding: 6px 14px; font-size: 12px;
+  color: rgba(255,255,255,0.4); margin: 0 8px;
+}
+.preview-content { background: #fff; min-height: 600px; overflow: visible; }
+
+/* ─── Site preview content (used by templates) ───── */
+.site-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px; border-bottom: 1px solid #f0f0f0;
+}
+.site-nav-name { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; }
+.site-nav-links { display: flex; gap: 20px; font-size: 13px; color: #666; }
+.site-hero { padding: 64px 32px 48px; }
+.site-tag { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-bottom: 20px; }
+.site-hero h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 16px; }
+.site-hero p { font-size: 14px; color: #666; line-height: 1.7; max-width: 420px; margin-bottom: 28px; }
+.site-contact-btn {
+  display: inline-block; padding: 10px 24px;
+  border-radius: 99px; font-size: 13px; font-weight: 600; color: #fff;
+}
+.site-skills { padding: 40px 32px; border-top: 1px solid #f0f0f0; }
+.site-skills h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 20px; }
+.skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-chip { padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+.site-exp { padding: 40px 32px; border-top: 1px solid #f0f0f0; }
+.site-exp h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 20px; }
+.exp-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #f8f8f8; }
+.exp-item:last-child { border-bottom: none; }
+.exp-item h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.exp-item .exp-meta { font-size: 12px; color: #999; margin-bottom: 8px; }
+.exp-item p { font-size: 13px; color: #555; line-height: 1.65; }
+
+/* Inline editable surface (in edit mode) */
+.editable-el {
+  cursor: text; border-radius: 4px;
+  transition: box-shadow 0.15s, background 0.15s;
+  outline: none; position: relative; display: inline;
+}
+.preview-content.edit-mode .editable-el:hover {
+  box-shadow: 0 0 0 2px rgba(224,92,56,0.35);
+  background: rgba(224,92,56,0.04);
+}
+.preview-content.edit-mode .editable-el:focus {
+  box-shadow: 0 0 0 2.5px #E05C38;
+  background: rgba(224,92,56,0.06);
+}
+.editable-block {
+  display: block; cursor: text; border-radius: 6px;
+  transition: box-shadow 0.15s, background 0.15s;
+  outline: none;
+}
+.preview-content.edit-mode .editable-block:hover {
+  box-shadow: 0 0 0 2px rgba(224,92,56,0.35);
+  background: rgba(224,92,56,0.04);
+}
+.preview-content.edit-mode .editable-block:focus {
+  box-shadow: 0 0 0 2.5px #E05C38;
+  background: rgba(224,92,56,0.06);
+}
+.edit-hint {
+  position: fixed; top: 0; left: 0;
+  background: #1A1A2E; color: rgba(255,255,255,0.75);
+  font-size: 12px; font-weight: 500;
+  padding: 7px 14px; border-radius: 0 0 10px 0;
+  z-index: 10;
+  display: flex; align-items: center; gap: 6px;
+  pointer-events: none;
+}
+
+.skill-chip-wrap { position: relative; display: inline-flex; align-items: center; }
+.skill-del {
+  display: none;
+  position: absolute; top: -5px; right: -5px;
+  width: 16px; height: 16px;
+  background: #ff4444; color: #fff;
+  border-radius: 50%; font-size: 10px;
+  align-items: center; justify-content: center;
+  cursor: pointer; border: 1.5px solid #fff;
+  font-weight: 700; line-height: 1;
+}
+.preview-content.edit-mode .skill-chip-wrap:hover .skill-del { display: flex; }
+.add-skill-btn {
+  display: none;
+  padding: 6px 14px; border-radius: 99px;
+  font-size: 12px; font-weight: 600;
+  border: 1.5px dashed; cursor: pointer;
+  background: transparent; font-family: 'Pretendard', sans-serif;
+}
+.preview-content.edit-mode .add-skill-btn { display: inline-flex; }
+.exp-add-btn {
+  display: none;
+  margin-top: 12px;
+  padding: 8px 16px; border-radius: 8px;
+  font-size: 12px; font-weight: 600;
+  border: 1.5px dashed; cursor: pointer;
+  background: transparent; font-family: 'Pretendard', sans-serif;
+  width: 100%;
+}
+.preview-content.edit-mode .exp-add-btn { display: block; }
+.exp-del-btn {
+  display: none; float: right;
+  background: none; border: none; color: #ccc;
+  cursor: pointer; font-size: 16px; padding: 2px;
+}
+.preview-content.edit-mode .exp-del-btn { display: block; }
