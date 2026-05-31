@@ -1,0 +1,19 @@
+{
+  "console": [
+    [
+      "error",
+      "Warning: Internal React error: Expected static flag was missing. Please notify the React team.%s \n    at ProjectDetail (http://localhost:5174/src/project-detail.jsx?t=1778952584370:24:3)\n    at div\n    at YSLeePreview (http://localhost:5174/src/site-templates.jsx?t=1778952584370:22:32)\n    at SitePreview (http://localhost:5174/src/site-templates.jsx?t=1778952584370:1466:37)\n    at div\n    at div\n    at div\n    at div\n    at div\n    at EditorPage (http://localhost:5174/src/editor.jsx?t=1778952584370:21:30)\n    at div\n    at App (http://localhost:5174/src/App.jsx?t=1778952584370:62:31)"
+    ],
+    [
+      "error",
+      "The above error occurred in the <div> component:\n\n    at div\n    at ri2 (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:53023:22)\n    at oi2 (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:53009:14)\n    at div\n    at http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:52997:58\n    at ti2 (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:52929:13)\n    at MantineThemeProvider (http://localhost:5174/node_modules/.vite/deps/@blocknote_mantine.js?v=b5498b8b:3478:3)\n    at MantineProvider (http://localhost:5174/node_modules/.vite/deps/@blocknote_mantine.js?v=b5498b8b:3940:3)\n    at Mt (http://localhost:5174/node_modules/.vite/deps/@blocknote_mantine.js?v=b5498b8b:27338:22)\n    at BlockNoteInner (http://localhost:5174/src/block-editor.jsx?t=1778952584370:116:27)\n    at BlockEditorErrorBoundary (http://localhost:5174/src/block-editor.jsx?t=1778952584370:21:5)\n    at BlockEditor (http://localhost:5174/src/block-editor.jsx?t=1778952584370:53:31)\n    at div\n    at div\n    at div\n    at div\n    at ProjectDetail (http://localhost:5174/src/project-detail.jsx?t=1778952584370:24:3)\n    at div\n    at YSLeePreview (http://localhost:5174/src/site-templates.jsx?t=1778952584370:22:32)\n    at SitePreview (http://localhost:5174/src/site-templates.jsx?t=1778952584370:1466:37)\n    at div\n    at div\n    at div\n    at div\n    at div\n    at EditorPage (http://localhost:5174/src/editor.jsx?t=1778952584370:21:30)\n    at div\n    at App (http://localhost:5174/src/App.jsx?t=1778952584370:62:31)\n\nReact will try to recreate this component tree from scratch using the error boundary you provided, BlockEditorErrorBoundary."
+    ],
+    [
+      "error",
+      "BlockEditor crashed: RangeError: Invalid array passed to renderSpec\n    at renderSpec (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:8028:11)\n    at _DOMSerializer.renderSpec (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:7954:12)\n    at _NodeViewDesc.create (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:12034:33)\n    at ViewTreeUpdater.addNode (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:12616:29)\n    at http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:12107:17\n    at iterDeco (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:12712:7)\n    at _NodeViewDesc.updateChildren (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:12094:5)\n    at docViewDesc (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:12208:13)\n    at new EditorView (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:15614:20)\n    at He2.createViewAlternative (http://localhost:5174/node_modules/.vite/deps/chunk-ZWEK3UIH.js?v=8b5d3ec6:44477:21) {componentStack: \n    at div\n    at ri2 (http://localhost:5174/node…localhost:5174/src/App.jsx?t=1778952584370:62:31)}"
+    ]
+  ],
+  "pageerrors": [
+    "Invalid array passed to renderSpec"
+  ]
+}

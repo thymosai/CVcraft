@@ -1,0 +1,600 @@
+/* ─────────────────────────────────────────────────────────────────────
+   NotionEditor styles — slash popup, bubble menu, drag handle, prose.
+   Modeled after the visual feel of novel + Notion.
+   ───────────────────────────────────────────────────────────────────── */
+
+/* tippy.js — minimal CSS we need (no theme file) */
+.tippy-box { font-family: inherit; }
+.tippy-box[data-theme~='cv-slash'] { background: transparent; box-shadow: none; }
+.tippy-box[data-theme~='cv-slash'] .tippy-content { padding: 0; }
+.tippy-box .tippy-arrow { display: none; }
+
+/* ── Editor host ──────────────────────────────────────────────────── */
+.cv-tt-host {
+  position: relative;
+  font-family: 'Source Sans 3', 'Pretendard', sans-serif;
+  color: #2C2521;
+}
+
+.cv-tt-host .cv-tt-prosemirror {
+  outline: none;
+  min-height: 240px;
+  /* 38px left padding leaves room for the absolutely-positioned block gutter
+     (+ and ⋮⋮ buttons) so hovered handles never overlap content. */
+  padding: 8px 12px 8px 44px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.cv-tt-host .cv-tt-prosemirror > * + * { margin-top: 6px; }
+
+.cv-tt-host .cv-tt-prosemirror p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.cv-tt-host .cv-tt-prosemirror h1,
+.cv-tt-host .cv-tt-prosemirror h2,
+.cv-tt-host .cv-tt-prosemirror h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-top: 28px;
+  margin-bottom: 8px;
+  color: #1F2533;
+}
+.cv-tt-host .cv-tt-prosemirror h1 { font-size: 32px; }
+.cv-tt-host .cv-tt-prosemirror h2 { font-size: 24px; }
+.cv-tt-host .cv-tt-prosemirror h3 { font-size: 19px; }
+
+.cv-tt-host .cv-tt-prosemirror ul,
+.cv-tt-host .cv-tt-prosemirror ol { padding-left: 1.3em; margin: 6px 0; }
+
+.cv-tt-host .cv-tt-prosemirror ul[data-type='taskList'] { list-style: none; padding-left: 0; }
+.cv-tt-host .cv-tt-prosemirror ul[data-type='taskList'] li {
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.cv-tt-host .cv-tt-prosemirror ul[data-type='taskList'] li > label { margin-top: 4px; user-select: none; }
+.cv-tt-host .cv-tt-prosemirror ul[data-type='taskList'] li > label input { accent-color: #CC5C36; cursor: pointer; }
+.cv-tt-host .cv-tt-prosemirror ul[data-type='taskList'] li > div { flex: 1; }
+.cv-tt-host .cv-tt-prosemirror ul[data-type='taskList'] li[data-checked='true'] > div { color: #A89B91; text-decoration: line-through; }
+
+.cv-tt-host .cv-tt-prosemirror blockquote {
+  border-left: 3px solid #CC5C36;
+  padding: 2px 0 2px 14px;
+  margin: 10px 0;
+  color: #6B5F58;
+  font-style: italic;
+}
+
+.cv-tt-host .cv-tt-prosemirror pre {
+  background: #1F2533;
+  color: #E8E5DF;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  overflow-x: auto;
+  white-space: pre;
+}
+.cv-tt-host .cv-tt-prosemirror pre code { background: transparent; color: inherit; padding: 0; font-size: 13px; }
+.cv-tt-host .cv-tt-prosemirror :not(pre) > code {
+  background: #F4EFE6;
+  color: #C2410C;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.92em;
+}
+
+.cv-tt-host .cv-tt-prosemirror hr {
+  border: 0;
+  border-top: 1px solid #E5DFD3;
+  margin: 18px 0;
+}
+
+/* ── Callout (custom node) ──────────────────────────────────────── */
+.cv-tt-host .cv-tt-prosemirror .cv-tt-callout {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--cv-callout-bg, #FFF6E5);
+  border-left: 3px solid var(--cv-callout-border, #F0C271);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 10px 0;
+  color: var(--cv-callout-fg, #7A4A11);
+}
+.cv-tt-host .cv-tt-prosemirror .cv-tt-callout-emoji {
+  font-size: 20px;
+  line-height: 1.4;
+  flex-shrink: 0;
+  user-select: none;
+}
+.cv-tt-host .cv-tt-prosemirror .cv-tt-callout-body {
+  flex: 1;
+  min-width: 0;
+}
+.cv-tt-host .cv-tt-prosemirror .cv-tt-callout-body > * + * { margin-top: 4px; }
+.cv-tt-host .cv-tt-prosemirror .cv-tt-callout-body p { margin: 0; color: inherit; }
+
+/* ── Table ──────────────────────────────────────────────────────── */
+.cv-tt-host .cv-tt-prosemirror .cv-tt-table {
+  border-collapse: collapse;
+  margin: 12px 0;
+  overflow: hidden;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 14px;
+}
+.cv-tt-host .cv-tt-prosemirror .cv-tt-table th,
+.cv-tt-host .cv-tt-prosemirror .cv-tt-table td {
+  border: 1px solid #E5DFD3;
+  padding: 8px 10px;
+  vertical-align: top;
+  min-width: 80px;
+  position: relative;
+}
+.cv-tt-host .cv-tt-prosemirror .cv-tt-table th {
+  background: #FAF7F1;
+  font-weight: 600;
+  text-align: left;
+}
+.cv-tt-host .cv-tt-prosemirror .cv-tt-table .selectedCell {
+  background: rgba(204, 92, 54, 0.10);
+}
+.cv-tt-host .cv-tt-prosemirror .cv-tt-table .column-resize-handle {
+  position: absolute;
+  right: -2px; top: 0; bottom: 0;
+  width: 4px;
+  background-color: #CC5C36;
+  pointer-events: none;
+}
+.cv-tt-host .cv-tt-prosemirror .tableWrapper {
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.cv-tt-host .cv-tt-prosemirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 12px auto;          /* center by default — Notion style */
+}
+.cv-tt-host .cv-tt-prosemirror img.ProseMirror-selectednode {
+  outline: 2px solid #CC5C36;
+  outline-offset: 2px;
+}
+.cv-tt-host .cv-tt-prosemirror .cv-tt-image-uploading {
+  display: block; margin: 12px auto; opacity: 0.5; position: relative;
+}
+.cv-tt-host .cv-tt-prosemirror .cv-tt-image-uploading img { width: 100%; border-radius: 8px; }
+
+.cv-tt-host .cv-tt-prosemirror a {
+  color: #CC5C36;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* Placeholder — Tiptap adds `is-empty` on empty nodes and `is-editor-empty`
+   on the very first one. */
+.cv-tt-host .cv-tt-prosemirror p.is-empty::before,
+.cv-tt-host .cv-tt-prosemirror h1.is-empty::before,
+.cv-tt-host .cv-tt-prosemirror h2.is-empty::before,
+.cv-tt-host .cv-tt-prosemirror h3.is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #A89B91;
+  pointer-events: none;
+  height: 0;
+}
+
+.cv-tt-host .cv-tt-prosemirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+}
+
+/* ── Block gutter (custom React BlockHandle) ──────────────────────── */
+/* Sits inside .cv-tt-host (position: relative) so it scrolls with the
+   modal instead of escaping to viewport coordinates. */
+.cv-tt-block-gutter {
+  position: absolute;
+  left: 4px;
+  width: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  pointer-events: auto;
+  z-index: 5;
+  transition: top 0.05s linear;
+}
+.cv-tt-block-btn {
+  width: 18px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #A89B91;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  font-family: inherit;
+  transition: background 0.1s, color 0.1s;
+}
+.cv-tt-block-btn:hover { background: #EFEAE0; color: #2C2521; }
+.cv-tt-block-add { font-weight: 400; font-size: 18px; }
+.cv-tt-block-grip { cursor: grab; }
+.cv-tt-block-grip:active { cursor: grabbing; }
+.cv-tt-block-grip-dots {
+  display: inline-block;
+  width: 10px;
+  height: 14px;
+  background-image: radial-gradient(circle, #8C7E73 1.1px, transparent 1.3px);
+  background-size: 4px 4.7px;
+  background-position: 0 1px;
+  background-repeat: round;
+}
+
+/* Quick-action popover (opens on ⋮⋮ click).
+   Anchored to the right edge of the gutter so it never overlaps content. */
+.cv-tt-block-menu {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 4px);
+  min-width: 168px;
+  background: #fff;
+  border: 1px solid #E5DFD3;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(31, 37, 51, 0.18);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Source Sans 3', 'Pretendard', sans-serif;
+  z-index: 20;
+  animation: cv-tt-block-menu-in 0.08s ease-out;
+}
+@keyframes cv-tt-block-menu-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.cv-tt-block-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  color: #2C2521;
+  width: 100%;
+  transition: background 0.08s, color 0.08s;
+}
+.cv-tt-block-menu-item:hover { background: #FAF3EB; }
+.cv-tt-block-menu-item-danger:hover {
+  background: #FDECEF;
+  color: #E11D48;
+}
+.cv-tt-block-menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: #8C7E73;
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1;
+}
+.cv-tt-block-menu-item-danger .cv-tt-block-menu-icon { font-size: 16px; }
+.cv-tt-block-menu-item:hover .cv-tt-block-menu-icon { color: inherit; }
+.cv-tt-block-menu-label {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Slash menu popup ─────────────────────────────────────────────── */
+.cv-slash-popup {
+  width: 320px;
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #E5DFD3;
+  box-shadow: 0 16px 48px rgba(31, 37, 51, 0.18);
+  font-family: 'Source Sans 3', 'Pretendard', sans-serif;
+  overflow: hidden;
+}
+.cv-slash-popup-header {
+  padding: 10px 14px 4px;
+  font-size: 11px;
+  color: #A89B91;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cv-slash-popup-empty {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #A89B91;
+}
+.cv-slash-popup-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px;
+}
+.cv-slash-popup-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: #2C2521;
+  transition: background 0.08s;
+}
+.cv-slash-popup-item.is-active {
+  background: #FAF3EB;
+}
+.cv-slash-popup-icon {
+  flex-shrink: 0;
+}
+.cv-slash-popup-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cv-slash-popup-title { font-size: 13.5px; font-weight: 600; }
+.cv-slash-popup-desc {
+  font-size: 11.5px;
+  color: #8C7E73;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cv-slash-popup-footer {
+  display: flex;
+  gap: 10px;
+  padding: 8px 14px;
+  font-size: 11px;
+  color: #A89B91;
+  border-top: 1px solid #F0E9DC;
+}
+
+/* ── Bubble menu ─────────────────────────────────────────────────── */
+.cv-tt-bubble {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  gap: 2px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #E5DFD3;
+  box-shadow: 0 16px 40px rgba(31, 37, 51, 0.22);
+  font-family: 'Source Sans 3', 'Pretendard', sans-serif;
+  position: relative;
+  /* Cap the width so the toolbar wraps when it would otherwise exceed the
+     modal's content area. The min() falls back to 90vw for very narrow
+     viewports. */
+  max-width: min(720px, calc(100vw - 64px));
+}
+.cv-tt-bubble-btn,
+.cv-tt-bubble-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 11px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  color: #2C2521;
+  transition: background 0.08s, color 0.08s;
+  white-space: nowrap;
+}
+.cv-tt-bubble-pill { gap: 5px; min-width: 64px; }
+.cv-tt-bubble-size-trigger { min-width: 84px; }
+.cv-tt-bubble-btn:hover,
+.cv-tt-bubble-pill:hover { background: #FAF3EB; }
+.cv-tt-bubble-btn.is-active,
+.cv-tt-bubble-pill.is-active { background: #FBE8DF; color: #CC5C36; }
+.cv-tt-bubble-caret { font-size: 10px; color: #A89B91; }
+
+.cv-tt-bubble-divider {
+  width: 1px;
+  background: #E5DFD3;
+  margin: 4px 4px;
+}
+
+.cv-tt-bubble-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 4px;
+  min-width: 160px;
+  background: #fff;
+  border: 1px solid #E5DFD3;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(31, 37, 51, 0.18);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+.cv-tt-bubble-panel-item {
+  padding: 7px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: #2C2521;
+}
+.cv-tt-bubble-panel-item:hover { background: #FAF3EB; }
+.cv-tt-bubble-panel-item.is-active { background: #FBE8DF; color: #CC5C36; font-weight: 600; }
+
+.cv-tt-bubble-panel-section {
+  padding: 6px 10px 2px;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #A89B91;
+}
+.cv-tt-bubble-panel-row { display: flex; flex-wrap: wrap; padding: 2px 6px 6px; }
+.cv-tt-bubble-swatch {
+  width: 26px; height: 26px;
+  border: 1px solid #E5DFD3; border-radius: 4px;
+  background: #fff; cursor: pointer; margin: 2px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-weight: 700; font-size: 13px;
+}
+.cv-tt-bubble-swatch:hover { transform: translateY(-1px); }
+
+.cv-tt-bubble-link-input {
+  display: block;
+  width: 240px;
+  margin: 4px 8px 2px;
+  padding: 8px 11px;
+  border: 1px solid #E5DFD3;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.cv-tt-bubble-link-input:focus { border-color: #CC5C36; }
+
+/* ── Font-size panel ────────────────────────────────────────────── */
+.cv-tt-bubble-size-panel {
+  min-width: 240px;
+  padding: 8px;
+}
+.cv-tt-bubble-size-input-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.cv-tt-bubble-size-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #E5DFD3;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  -moz-appearance: textfield;
+}
+.cv-tt-bubble-size-input::-webkit-outer-spin-button,
+.cv-tt-bubble-size-input::-webkit-inner-spin-button {
+  -webkit-appearance: none; margin: 0;
+}
+.cv-tt-bubble-size-input:focus { border-color: #CC5C36; }
+.cv-tt-bubble-size-apply,
+.cv-tt-bubble-size-reset {
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  background: #FBE8DF;
+  color: #CC5C36;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cv-tt-bubble-size-reset { background: transparent; color: #8C7E73; padding: 0 10px; font-size: 16px; }
+.cv-tt-bubble-size-reset:hover { background: #FAF3EB; }
+.cv-tt-bubble-size-apply:hover { filter: brightness(0.96); }
+.cv-tt-bubble-size-presets {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.cv-tt-bubble-size-preset {
+  height: 30px;
+  border: 1px solid #E5DFD3;
+  background: #fff;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #2C2521;
+  cursor: pointer;
+}
+.cv-tt-bubble-size-preset:hover { background: #FAF3EB; }
+.cv-tt-bubble-size-preset.is-active { background: #FBE8DF; color: #CC5C36; border-color: #FBE8DF; font-weight: 700; }
+
+/* ───────── Bookmark embed card (Notion-style URL preview) ────────── */
+.cv-tt-bookmark {
+  width: 100%;
+  height: 320px;
+  border: 1px solid #E5DFD3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.cv-tt-bookmark:hover { border-color: #CC5C36; }
+.cv-tt-bookmark.ProseMirror-selectednode { outline: 2px solid #CC5C36; outline-offset: 0; }
+
+.cv-tt-bookmark-header {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  background: #FAF7F1;
+  border-bottom: 1px solid #E5DFD3;
+  text-decoration: none;
+  color: #2C2521;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 120ms ease, color 120ms ease;
+}
+.cv-tt-bookmark-header:hover { background: #FBE8DF; color: #CC5C36; }
+
+.cv-tt-bookmark-icon { font-size: 16px; }
+.cv-tt-bookmark-host {
+  flex: 1;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+.cv-tt-bookmark-external { color: #A89B91; font-size: 12px; }
+
+.cv-tt-bookmark-iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #fff;
+}
